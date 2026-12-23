@@ -351,7 +351,7 @@ public class SwerveConfig {
 
     public SwerveConfig updateConfig() {
         drivetrainConstants = new SwerveDrivetrainConstants()
-            .withCANBusName(kCANBus.getName())
+            .withNetwork(kCANBus)
             .withPigeon2Id(kPigeonId)
             .withPigeon2Configs(pigeonConfigs);
 

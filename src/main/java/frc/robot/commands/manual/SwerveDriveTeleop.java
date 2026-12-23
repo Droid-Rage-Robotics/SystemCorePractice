@@ -8,6 +8,7 @@ import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.button.CommandXboxController;
 import frc.robot.DroidRageConstants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.SwerveConfig;
@@ -101,10 +102,7 @@ public class SwerveDriveTeleop extends Command {
             }
         } else {
             drive.runVelocity(
-                ChassisVelocities.fromFieldRelativeSpeeds(
-                    speeds,
-                    drive.getRotation()
-                )
+                speeds.toFieldRelative(drive.getRotation())
             );
         }
 

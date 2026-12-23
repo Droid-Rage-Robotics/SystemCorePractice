@@ -21,9 +21,6 @@ import com.pathplanner.lib.config.ModuleConfig;
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.util.PathPlannerLogging;
-import org.wpilib.hardware.hal.FRCNetComm.tInstances;
-import org.wpilib.hardware.hal.FRCNetComm.tResourceType;
-import org.wpilib.hardware.hal.HAL;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.estimator.SwerveDrivePoseEstimator;
 import org.wpilib.math.geometry.Pose2d;
@@ -33,7 +30,7 @@ import org.wpilib.math.geometry.Twist2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.kinematics.SwerveDriveKinematics;
 import org.wpilib.math.kinematics.SwerveModulePosition;
-import org.wpilib.math.kinematics.SwerveModuleState;
+import org.wpilib.math.kinematics.SwerveModuleVelocity;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
 import org.wpilib.math.system.DCMotor;
@@ -41,9 +38,6 @@ import org.wpilib.util.Alert;
 import org.wpilib.util.Alert.Level;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.system.Timer;
 import org.wpilib.command2.Command;
@@ -124,7 +118,7 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
     private final Module[] modules = new Module[4]; // FL, FR, BL, BR
     private final SysIdRoutine sysId;
     private final Alert gyroDisconnectedAlert =
-            new Alert("Disconnected gyro, using kinematics as fallback.", Level.HIGH);
+            new Alert(null, "Disconnected gyro, using kinematics as fallback.", Level.HIGH);
 
     private final SwerveDriveKinematics kinematics = new SwerveDriveKinematics(getModuleTranslations());
     private Rotation2d rawGyroRotation = new Rotation2d();
@@ -157,9 +151,6 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
         modules[1] = new Module(frModuleIO, 1, RobotContainer.getSwerveConfig().getFrontRight());
         modules[2] = new Module(blModuleIO, 2, RobotContainer.getSwerveConfig().getBackLeft());
         modules[3] = new Module(brModuleIO, 3, RobotContainer.getSwerveConfig().getBackRight());
-
-        // Usage reporting for swerve template
-        HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
 
         // Start odometry thread
         PhoenixOdometryThread.getInstance().start();
@@ -321,10 +312,10 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
         if (RobotState.isDisabled()) {
             Logger.recordOutput(
                     "SwerveStates/Setpoints",
-                    new SwerveModuleState[] {});
+                    new SwerveModuleVelocity[] {});
             Logger.recordOutput(
                     "SwerveStates/SetpointsOptimized",
-                    new SwerveModuleState[] {});
+                    new SwerveModuleVelocity[] {});
         }
 
         // Update odometry
@@ -342,8 +333,8 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
                         modules[moduleIndex].getOdometryPositions()[i];
 
                 moduleDeltas[moduleIndex] = new SwerveModulePosition(
-                        modulePositions[moduleIndex].distanceMeters
-                                - lastModulePositions[moduleIndex].distanceMeters,
+                        modulePositions[moduleIndex].distance
+                                - lastModulePositions[moduleIndex].distance,
                         modulePositions[moduleIndex].angle);
 
                 lastModulePositions[moduleIndex] = modulePositions[moduleIndex];
@@ -381,9 +372,9 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
      */
     public void runVelocity(ChassisVelocities speeds) {
         // Calculate module setpoints
-        speeds = ChassisVelocities.discretize(speeds, 0.02);
-        SwerveModuleState[] setpointStates = kinematics.toSwerveModuleStates(speeds);
-        SwerveDriveKinematics.desaturateWheelSpeeds(setpointStates, SwerveConfig.ATTAINABLE_MAX_SPEED);
+        speeds = speeds.discretize(0.02);
+        SwerveModuleVelocity[] setpointStates = kinematics.toSwerveModuleVelocities(speeds);
+        setpointStates = SwerveDriveKinematics.desaturateWheelVelocities(setpointStates, SwerveConfig.ATTAINABLE_MAX_SPEED);
 
         // Log unoptimized setpoints and setpoint speeds
         Logger.recordOutput("SwerveStates/Setpoints", setpointStates);
@@ -432,7 +423,7 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
     public void stopWithX() {
         Rotation2d[] headings = new Rotation2d[4];
         for (int i = 0; i < 4; i++) {
-            headings[i] = getModuleTranslations()[i].getAngle();
+            headings[i] = getModuleTranslations()[i].getAngle().get();
         }
         kinematics.resetHeadings(headings);
         stop();
@@ -450,8 +441,8 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
 
     /** Returns the module states (turn angles and drive velocities) for all of the modules. */
     @AutoLogOutput(key = "SwerveStates/Measured")
-    private SwerveModuleState[] getModuleStates() {
-        SwerveModuleState[] states = new SwerveModuleState[4];
+    private SwerveModuleVelocity[] getModuleStates() {
+        SwerveModuleVelocity[] states = new SwerveModuleVelocity[4];
         for (int i = 0; i < 4; i++) {
             states[i] = modules[i].getState();
         }
