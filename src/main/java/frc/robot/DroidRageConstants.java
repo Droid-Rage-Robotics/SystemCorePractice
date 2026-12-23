@@ -15,7 +15,6 @@ import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.system.RobotController;
 import org.wpilib.command2.button.CommandXboxController;
-import frc.utility.UniversalController.ControllerType;
 
 public final class DroidRageConstants {
 
@@ -29,8 +28,6 @@ public final class DroidRageConstants {
         public static final int OPERATOR_CONTROLLER_PORT = 1;
         public static final double DRIVER_STICK_DEADZONE = 0.025;
         public static final double OPERATOR_STICK_DEADZONE = 0.2;
-        public static final ControllerType DRIVER_CONTROLLER_TYPE = ControllerType.PS5;
-        public static final ControllerType OPERATOR_CONTROLLER_TYPE = ControllerType.XBOX;
     }
 
     public static double LOOP_TYPE_SECONDS = 0.02;

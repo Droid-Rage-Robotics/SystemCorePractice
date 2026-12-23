@@ -13,7 +13,6 @@ import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.SwerveConfig;
 import frc.robot.subsystems.drive.SwerveConfig.DriveOptions;
 import frc.robot.subsystems.drive.SwerveConfig.Speed;
-import frc.utility.UniversalController;
 
 public class SwerveDriveTeleop extends Command {
     private final Drive drive;
@@ -27,7 +26,7 @@ public class SwerveDriveTeleop extends Command {
     // private static final PIDController antiTipX = 
     //     new PIDController(0.006, 0, 0.0005);
 
-    public SwerveDriveTeleop(Drive drive, UniversalController driver) {
+    public SwerveDriveTeleop(Drive drive, CommandXboxController driver) {
         this.drive = drive;
         this.x = driver::getLeftX;
         this.y = driver::getLeftY;

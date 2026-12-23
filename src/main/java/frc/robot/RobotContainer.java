@@ -32,18 +32,20 @@ import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.shooter.ShooterWheel;
 import frc.robot.subsystems.shooter.Turret;
 import frc.utility.DRAreaManager;
-import frc.utility.UniversalController;
+import frc.utility.TelemetryUtils;
+import frc.utility.TelemetryUtils.MatchValue;
+import frc.utility.TelemetryUtils.MatchValue;
 import frc.utility.io.devices.GyroIOPigeon2;
 import frc.utility.io.devices.VisionIOLimelight;
 import frc.utility.io.swerve.ModuleIOTalonFXReal;
 import lombok.Getter;
 
 public class RobotContainer {
-	private final UniversalController driver =
-		new UniversalController(DroidRageConstants.Gamepad.DRIVER_CONTROLLER_PORT, DroidRageConstants.Gamepad.DRIVER_CONTROLLER_TYPE);
+	private final CommandXboxController driver =
+		new CommandXboxController(DroidRageConstants.Gamepad.DRIVER_CONTROLLER_PORT);
 	
-	private final UniversalController operator =		
-        new UniversalController(DroidRageConstants.Gamepad.OPERATOR_CONTROLLER_PORT, DroidRageConstants.Gamepad.OPERATOR_CONTROLLER_TYPE);
+	private final CommandXboxController operator =		
+        new CommandXboxController(DroidRageConstants.Gamepad.OPERATOR_CONTROLLER_PORT);
 	
 	@Getter private static final SwerveConfig swerveConfig = new SwerveConfig();
 	// public final SwerveDrive drive = new SwerveDrive(true, swerveConfig);
