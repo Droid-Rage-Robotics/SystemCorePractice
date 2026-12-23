@@ -18,6 +18,8 @@ import com.ctre.phoenix6.StatusSignal;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.system.RobotController;
+import org.wpilib.system.Timer;
+
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.SwerveConfig;
 
@@ -138,7 +140,7 @@ public class PhoenixOdometryThread extends Thread {
                 // Sample timestamp is current FPGA time minus average CAN latency
                 //     Default timestamps from Phoenix are NOT compatible with
                 //     FPGA timestamps, this solution is imperfect but close
-                double timestamp = RobotController.getFPGATime() / 1e6;
+                double timestamp = Timer.getMonotonicTimestamp();
                 double totalLatency = 0.0;
                 for (BaseStatusSignal signal : phoenixSignals) {
                     totalLatency += signal.getTimestamp().getLatency();

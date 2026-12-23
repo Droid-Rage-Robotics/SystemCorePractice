@@ -117,12 +117,12 @@ public class MotorIOTalonFX implements MotorIO {
         setVoltage(volts.in(Volts));
     }
 
-    @Override
-    public void setPower(double percent) {
-        if (enabled) {
-            motor.set(percent);
-        }
-    }
+    // @Override
+    // public void setPower(double percent) {
+    //     if (enabled) {
+    //         motor.set(percent);
+    //     }
+    // }
 
     @Override
     public void setControl(ControlRequest request) {
