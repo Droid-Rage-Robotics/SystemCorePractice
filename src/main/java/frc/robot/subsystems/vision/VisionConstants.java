@@ -16,14 +16,16 @@ package frc.robot.subsystems.vision;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
 
-import org.wpilib.vision.apriltag.AprilTagFieldLayout;
-import org.wpilib.vision.apriltag.AprilTagFields;
+import org.wpilib.fields.Field;
+import org.wpilib.fields.Fields;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 
 public class VisionConstants {
+
+    
     // AprilTag layout
-    public static final AprilTagFieldLayout aprilTagLayout = AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
+    public static final Field aprilTagLayout = Field.loadField(Fields.FRC_2026_REBUILT_ANDY_MARK);
 
     // Camera names, must match names configured on coprocessor
     public static final String leftLL = "limelight-left"; // 10.30.35.12
