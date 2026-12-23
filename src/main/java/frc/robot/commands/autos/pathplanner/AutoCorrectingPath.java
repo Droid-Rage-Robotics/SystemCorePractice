@@ -88,7 +88,7 @@ public class AutoCorrectingPath extends Command {
         replanCooldownTimer.restart();
 
         scheduleInitialCommand();
-        logState("Initialized", 0.0, Pose2d.kZero);
+        logState("Initialized", 0.0, Pose2d.ZERO);
     }
 
     @Override

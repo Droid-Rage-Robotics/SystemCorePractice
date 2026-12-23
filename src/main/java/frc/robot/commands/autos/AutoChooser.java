@@ -1,7 +1,7 @@
 package frc.robot.commands.autos;
 
-import org.wpilib.smartdashboard.SendableChooser;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.Selectable;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import frc.robot.subsystems.Kicker;
 import frc.robot.subsystems.drive.Drive;
@@ -13,7 +13,7 @@ import frc.utility.TelemetryUtils;
 import frc.utility.TelemetryUtils.Dashboard;
 
 public class AutoChooser implements Dashboard {
-    public static final SendableChooser<Command> autoChooser = new SendableChooser<Command>();
+    public static final Selectable<Command> autoChooser = new Selectable<Command>();
 
     public AutoChooser(Drive drive, Intake intake, Indexer indexer, Kicker kicker, Shooter shooter, Vision vision){
         
@@ -104,7 +104,7 @@ public class AutoChooser implements Dashboard {
     
     @Override
     public void elasticInit() {
-        SmartDashboard.putData("Autos/AutoChooser", autoChooser);
+        Tunables.publish("Autos/AutoChooser", autoChooser);
     }
 
     @Override

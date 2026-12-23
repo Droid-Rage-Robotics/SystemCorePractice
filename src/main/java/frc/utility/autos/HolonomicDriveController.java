@@ -91,12 +91,19 @@ public class HolonomicDriveController implements PathFollowingController {
                             targetState.pose.getRotation().getRadians());
         }
 
-        ChassisVelocities output =
-                ChassisVelocities.fromFieldRelativeSpeeds(
+        // ChassisVelocities output =
+        //         ChassisVelocities.fromFieldRelativeSpeeds(
+        //                 xFeedforward + xFeedback,
+        //                 yFeedforward + yFeedback,
+        //                 rotationFeedforward + rotationFeedback,
+        //                 currentPose.getRotation());
+
+        ChassisVelocities output = 
+                new ChassisVelocities(
                         xFeedforward + xFeedback,
                         yFeedforward + yFeedback,
-                        rotationFeedforward + rotationFeedback,
-                        currentPose.getRotation());
+                        rotationFeedforward + rotationFeedback);
+        output.toFieldRelative(currentPose.getRotation());
 
         Translation2d translationError =
                 currentPose.getTranslation().minus(targetState.pose.getTranslation());
