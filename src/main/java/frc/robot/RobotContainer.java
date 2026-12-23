@@ -2,12 +2,20 @@ package frc.robot;
 
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
+
+import com.pathplanner.lib.commands.PathfindingCommand;
+import com.pathplanner.lib.pathfinding.Pathfinding;
+
 import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.DriverStation;
 import org.wpilib.driverstation.MatchType;
 import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.livewindow.LiveWindow;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.button.CommandXboxController;
 import frc.robot.commands.TeleopCommands;
 import frc.robot.commands.autos.AutoChooser;
 import frc.robot.commands.manual.SwerveDriveTeleop;
@@ -33,7 +41,6 @@ import frc.robot.subsystems.shooter.ShooterWheel;
 import frc.robot.subsystems.shooter.Turret;
 import frc.utility.DRAreaManager;
 import frc.utility.TelemetryUtils;
-import frc.utility.TelemetryUtils.MatchValue;
 import frc.utility.TelemetryUtils.MatchValue;
 import frc.utility.io.devices.GyroIOPigeon2;
 import frc.utility.io.devices.VisionIOLimelight;
@@ -90,10 +97,25 @@ public class RobotContainer {
 
 				this.areaManager = new DRAreaManager(drive);
 				autoChooser = new AutoChooser(drive, intake, indexer, kicker, shooter, vision);
-		DriverStation.silenceJoystickConnectionWarning(true);
-        
-		LiveWindow.disableAllTelemetry(); // LiveWindow is not used so disable for performance boost
 		
+		// DriverStation.silenceJoystickConnectionWarning(true);
+
+		Pathfinding.setPathfinder(new LocalADStarAK());
+        CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());;
+
+        if (RobotState.isFMSAttached()) {
+            TelemetryUtils.Config.Match = MatchValue.COMPETITION;
+        } else {
+            TelemetryUtils.Config.Match = MatchValue.PRACTICE;
+        }
+
+        TelemetryUtils.onRobotInit();
+
+        MatchState.getAlliance().ifPresent(alliance -> DroidRageConstants.alliance = alliance);
+
+        Logger.addDataReceiver(new NT4Publisher());
+        Logger.start();
+        
 		configureTeleOpBindings();
 		// driver.a().onTrue(Drive.feedforwardCharacterization(drive));
 		// testShootingMove();
@@ -145,16 +167,14 @@ public class RobotContainer {
 		operator.a()
 			.onTrue(shooter.setShooterTargetCommand(ShooterValue.HOLD));
 		
-		driver.povUp()
+		driver.dpadUp()
 			.onTrue(intake.getPivot().setTargetPositionCommand(Intake.IntakeValue.PivotAngle.UP));
 
-		operator.povDown()
+		operator.dpadDown()
 			.onTrue(new InstantCommand(()->DroidRageConstants.isShooterManual = false));
 
-		operator.povLeft().and(()->shooter.isShooterReady())
-		// operator.povLeft()
-			.whileTrue(TeleopCommands.operatorPovLeftWhileTrue(indexer, kicker, intake, shooter))
-			// .whileTrue(TeleopCommands.operatorPovLeftWhileTrueIgnoreTurret(indexer, kicker,intake,shooter))
+		operator.dpadLeft().and(()->shooter.isShooterReady())
+			.whileTrue(TeleopCommands.operatorPovLeftWhileTrue(indexer, kicker,intake,shooter))
 			// .onTrue(drive.scaleStator(0.3))
 			// .onFalse(drive.disableTurboTorque())
 			// .onTrue(drive.setSpeed(Speed.SLOW))
