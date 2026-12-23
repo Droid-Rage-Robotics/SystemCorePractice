@@ -2,23 +2,19 @@ package frc.utility;
 
 import java.util.function.BooleanSupplier;
 
-import org.wpilib.math.geometry.Rectangle2d;
+import org.wpilib.math.shape.Rectangle2d;
 import org.wpilib.math.geometry.Translation2d;
-import org.wpilib.util.sendable.Sendable;
-import org.wpilib.util.sendable.SendableBuilder;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.ComplexTunable;
+import org.wpilib.tunable.TunableTable;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.button.Trigger;
 import frc.robot.DroidRageConstants;
 import frc.robot.subsystems.drive.Drive;
 import frc.utility.TelemetryUtils.Dashboard;
 
-public class DRAreaManager implements Dashboard, Sendable{
+public class DRAreaManager implements Dashboard, ComplexTunable {
 	public enum Zone {
 		ALLIANCE_ZONE,
 		OPPOSITION,
@@ -128,12 +124,12 @@ public class DRAreaManager implements Dashboard, Sendable{
 
 	@Override
 	public void elasticInit() {
-		SmartDashboard.putData("Drive/AreaManager", this);
+		Tunables.publish("Drive/AreaManager", this);
 	}
-	
+
 	@Override
-	public void initSendable(SendableBuilder builder) {
-		builder.addStringProperty("CurrentZone", () -> getCurrentZone().toString(), null);
+	public void publishTunable(TunableTable table) {
+		// builder.addStringProperty("CurrentZone", () -> getCurrentZone().toString(), null);
 	}
 
 	@Override
