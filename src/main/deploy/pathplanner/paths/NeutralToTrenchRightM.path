@@ -1,0 +1,59 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 7.8,
+        "y": 2.7
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.8,
+        "y": 0.20000000000000018
+      },
+      "isLocked": false,
+      "linkedName": "R-Neutral-M"
+    },
+    {
+      "anchor": {
+        "x": 3.1,
+        "y": 0.5
+      },
+      "prevControl": {
+        "x": 8.286999999999999,
+        "y": 0.49999999999999956
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "R-Trench-SHOOT"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.6849260295881632,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 13.0,
+    "maxAcceleration": 13.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "Right",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": true
+}

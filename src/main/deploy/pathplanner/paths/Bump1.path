@@ -1,0 +1,75 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.5159570661896247,
+        "y": 5.0
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.515957066189628,
+        "y": 5.0
+      },
+      "isLocked": false,
+      "linkedName": "Bump-L"
+    },
+    {
+      "anchor": {
+        "x": 6.3,
+        "y": 5.0
+      },
+      "prevControl": {
+        "x": 5.3,
+        "y": 5.0
+      },
+      "nextControl": {
+        "x": 7.3,
+        "y": 5.0
+      },
+      "isLocked": false,
+      "linkedName": "Bump-L-Out"
+    },
+    {
+      "anchor": {
+        "x": 8.4,
+        "y": 3.9
+      },
+      "prevControl": {
+        "x": 7.942701252236136,
+        "y": 4.5976923076923075
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Bump-L-Intake"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.8502673796791442,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 13.0,
+    "maxAcceleration": 13.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -88.31531568210366
+  },
+  "reversed": false,
+  "folder": "Bump",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}

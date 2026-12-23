@@ -1,0 +1,43 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "TrenchToNeutralLeftD"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "NeutralToTrenchLeftD"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "TrenchToBumpLeft"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "LeftBumpToNeutralSwoop"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "LeftBumpToNeutralSwoop2"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

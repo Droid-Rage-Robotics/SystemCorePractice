@@ -1,0 +1,103 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.3,
+        "y": 0.5
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.3,
+        "y": 0.5000000000000001
+      },
+      "isLocked": true,
+      "linkedName": "R-Trench-Swoop"
+    },
+    {
+      "anchor": {
+        "x": 5.75,
+        "y": 0.5
+      },
+      "prevControl": {
+        "x": 5.25,
+        "y": 0.5
+      },
+      "nextControl": {
+        "x": 7.25,
+        "y": 0.5
+      },
+      "isLocked": true,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 8.625,
+        "y": 2.5
+      },
+      "prevControl": {
+        "x": 8.22638169670205,
+        "y": 0.5401266754517362
+      },
+      "nextControl": {
+        "x": 8.82430915164897,
+        "y": 3.479936662274133
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.0,
+        "y": 2.5
+      },
+      "prevControl": {
+        "x": 7.34729635533386,
+        "y": 4.469615506024415
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "R-Swoop"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.2,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.7,
+      "rotationDegrees": 45.0
+    },
+    {
+      "waypointRelativePos": 2.0,
+      "rotationDegrees": 90.0
+    },
+    {
+      "waypointRelativePos": 2.5,
+      "rotationDegrees": 180.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 13.0,
+    "maxAcceleration": 13.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -100.0
+  },
+  "reversed": false,
+  "folder": "RightSwoop",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}
