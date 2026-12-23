@@ -15,7 +15,7 @@ import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.MatchType;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.util.Alert.Level;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.SequentialCommandGroup;
@@ -58,9 +58,9 @@ public class ArmTemplate extends SubsystemBase implements Dashboard, TelemetryUp
         this.io = io;
 
         motorDisconnectedAlert =
-            new Alert(name + " motor disconnected", Level.MEDIUM);
+            new Alert(null, name + " motor disconnected", Level.MEDIUM);
         tempAlert =
-            new Alert(name + " motor temperature high", Level.MEDIUM);
+            new Alert(null, name + " motor temperature high", Level.MEDIUM);
 
         TelemetryUtils.registerDashboard(this);
         TelemetryUtils.registerTelemetry(this);
@@ -81,7 +81,7 @@ public class ArmTemplate extends SubsystemBase implements Dashboard, TelemetryUp
 
     @Override
     public void elasticInit() {
-        SmartDashboard.putData(name + "/Reset Encoder", resetEncoderCommand());
+        Tunables.publish(name + "/Reset Encoder", resetEncoderCommand());
     }
 
     @Override
@@ -198,16 +198,16 @@ public class ArmTemplate extends SubsystemBase implements Dashboard, TelemetryUp
 
     public Command getSysIdCommand() {
         return new SequentialCommandGroup( // TODO: disable control loop during sysid
-            getSysIdRoutine().quasistatic(SysIdRoutine.Direction.kForward)
+            getSysIdRoutine().quasistatic(SysIdRoutine.Direction.FORWARD)
                 .until(this::isAtUpperLimit),
             new WaitCommand(0.1),
-            getSysIdRoutine().quasistatic(SysIdRoutine.Direction.kReverse)
+            getSysIdRoutine().quasistatic(SysIdRoutine.Direction.REVERSE)
                 .until(this::isAtLowerLimit),
             new WaitCommand(0.1),
-            getSysIdRoutine().dynamic(SysIdRoutine.Direction.kForward)
+            getSysIdRoutine().dynamic(SysIdRoutine.Direction.FORWARD)
                 .until(this::isAtUpperLimit),
             new WaitCommand(0.1),
-            getSysIdRoutine().dynamic(SysIdRoutine.Direction.kReverse)
+            getSysIdRoutine().dynamic(SysIdRoutine.Direction.REVERSE)
                 .until(this::isAtLowerLimit)
         );
     }

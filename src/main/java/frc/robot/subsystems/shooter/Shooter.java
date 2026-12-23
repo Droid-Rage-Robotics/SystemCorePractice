@@ -11,9 +11,9 @@ import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
-import org.wpilib.util.sendable.Sendable;
-import org.wpilib.util.sendable.SendableBuilder;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.ComplexTunable;
+import org.wpilib.tunable.TunableTable;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.ParallelCommandGroup;
@@ -23,7 +23,7 @@ import frc.utility.TelemetryUtils.Dashboard;
 import lombok.Getter;
 import lombok.Setter;
 
-public class Shooter implements Dashboard, Sendable {
+public class Shooter implements Dashboard, ComplexTunable {
     public enum ShooterValue {
         SHOOT_OUTPOST(71,15,70), //v70
         SHOOT_DEPOT(0,0,0),
@@ -201,16 +201,15 @@ public class Shooter implements Dashboard, Sendable {
     }
 
     @Override
-    public void initSendable(SendableBuilder builder) {
+    public void publishTunable(TunableTable table) {
         // builder.addStringProperty("ShooterMode", () -> getCurrentShooterPos().toString(), null);
-        builder.addBooleanProperty("Is Shooter Ready?", this::isShooterReady, null);
-        builder.addBooleanProperty("Is Hood Down", ()-> hood.getCurrentAngle().in(Degree) < 2, null);
-
+        table.publishBoolean("Is Shooter Ready?", this::isShooterReady, null);
+        table.publishBoolean("Is Hood Down", ()-> hood.getCurrentAngle().in(Degree) < 2, null);
     }
 
     @Override
     public void elasticInit() {
-        SmartDashboard.putData("Shooter", this);
+        Tunables.publish("Shooter", this);
     }
 
     @Override
@@ -298,7 +297,7 @@ public class Shooter implements Dashboard, Sendable {
 
         Translation2d direction = target.minus(turretTranslation);
 
-        double rawAngle = direction.getAngle()
+        double rawAngle = direction.getAngle().get()
             .minus(robot.getRotation())
             // .plus(Rotation2d.fromDegrees(28)) //The Offset for Starting Turret at Angle
             .getRadians();

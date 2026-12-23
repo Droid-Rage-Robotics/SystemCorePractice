@@ -6,8 +6,10 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import org.wpilib.units.measure.AngularVelocity;
-import org.wpilib.util.sendable.SendableBuilder;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.ComplexTunable;
+import org.wpilib.tunable.TunableTable;
+import org.wpilib.tunable.Tunables;
+
 import frc.robot.DroidRageConstants;
 import frc.utility.devices.motor.MotorConstants;
 import frc.utility.io.FlywheelIOTalonFX;
@@ -15,7 +17,7 @@ import frc.utility.template.FlywheelTemplate;
 import frc.utility.template.Constants.FlywheelConstants;
 import lombok.Getter;
 
-public class Kicker extends FlywheelTemplate {
+public class Kicker extends FlywheelTemplate implements ComplexTunable{
     public enum KickerValue {
         INTAKE(170), //55
         OUTTAKE(-150),
@@ -48,15 +50,14 @@ public class Kicker extends FlywheelTemplate {
         super(constants, new FlywheelIOTalonFX(isEnabled, constants, motor));
     }
 
-    
     @Override
-    public void initSendable(SendableBuilder builder) {
-        builder.addBooleanProperty("IndexerOn", () -> isKickerOn(), null);
+    public void publishTunable(TunableTable table) {
+        table.publishBoolean("IndexerOn", () -> isKickerOn(), null);
     }
 
     @Override
     public void elasticInit() {
-        SmartDashboard.putData("Shooter", this);
+        Tunables.publish("Shooter", this);
     }
 
     @Override

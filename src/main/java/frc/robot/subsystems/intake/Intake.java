@@ -2,13 +2,13 @@ package frc.robot.subsystems.intake;
 
 import static org.wpilib.units.Units.*;
 
+import org.wpilib.tunable.ComplexTunable;
+import org.wpilib.tunable.TunableTable;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
-import org.wpilib.util.sendable.Sendable;
-import org.wpilib.util.sendable.SendableBuilder;
 import lombok.Getter;
 
-public class Intake implements Sendable {
+public class Intake implements ComplexTunable {
     public class IntakeValue {
         public enum PivotAngle {
             DOWN(164),//166
@@ -57,8 +57,8 @@ public class Intake implements Sendable {
     }
 
     @Override
-    public void initSendable(SendableBuilder builder) {
-        builder.addStringProperty("IntakeValue", this::getIntakeValue, null);
+    public void publishTunable(TunableTable table) {
+        // builder.addStringProperty("IntakeValue", this::getIntakeValue, null);
     }
     
     public String getIntakeValue() {

@@ -4,16 +4,11 @@ import static org.wpilib.units.Units.*;
 
 import org.littletonrobotics.junction.Logger;
 
-import org.wpilib.math.util.MathUtil;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
 import org.wpilib.units.measure.Voltage;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.SequentialCommandGroup;
@@ -65,7 +60,7 @@ public class ElevatorTemplate extends SubsystemBase implements Dashboard, Teleme
 
     @Override
     public void elasticInit() {
-        SmartDashboard.putData(name + "/Reset Encoder", resetEncoderCommand());
+        Tunables.publish(name + "/Reset Encoder", resetEncoderCommand());
     }
 
     @Override
@@ -169,13 +164,13 @@ public class ElevatorTemplate extends SubsystemBase implements Dashboard, Teleme
     public Command getSysIdCommand() {
         return new SequentialCommandGroup(
             new InstantCommand(() -> sysIdActive = true, this),
-            sysIdRoutine.quasistatic(SysIdRoutine.Direction.kForward),
+            sysIdRoutine.quasistatic(SysIdRoutine.Direction.FORWARD),
             new WaitCommand(0.1),
-            sysIdRoutine.quasistatic(SysIdRoutine.Direction.kReverse),
+            sysIdRoutine.quasistatic(SysIdRoutine.Direction.REVERSE),
             new WaitCommand(0.1),
-            sysIdRoutine.dynamic(SysIdRoutine.Direction.kForward),
+            sysIdRoutine.dynamic(SysIdRoutine.Direction.FORWARD),
             new WaitCommand(0.1),
-            sysIdRoutine.dynamic(SysIdRoutine.Direction.kReverse),
+            sysIdRoutine.dynamic(SysIdRoutine.Direction.REVERSE),
             new InstantCommand(() -> sysIdActive = false, this)
         );
     }
