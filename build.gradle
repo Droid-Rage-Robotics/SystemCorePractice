@@ -2,6 +2,7 @@ plugins {
     id "java"
     id "application"
     id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
+    id 'io.freefair.lombok' version '9.8.3'
 }
 
 java {
