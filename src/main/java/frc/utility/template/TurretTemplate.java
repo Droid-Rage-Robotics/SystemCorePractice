@@ -5,7 +5,7 @@ import static org.wpilib.units.Units.*;
 import org.littletonrobotics.junction.Logger;
 
 import org.wpilib.math.util.MathUtil;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Voltage;
@@ -233,11 +233,11 @@ public class TurretTemplate extends SubsystemBase implements Dashboard, Telemetr
 
     private boolean isAtUpperLimit() {
         return inputs.positionRad
-            >= maxAngleRad - Units.degreesToRadians(20.0);
+            >= maxAngleRad - UnitConversions.degreesToRadians(20.0);
     }
 
     private boolean isAtLowerLimit() {
         return inputs.positionRad
-            <= minAngleRad + Units.degreesToRadians(20.0);
+            <= minAngleRad + UnitConversions.degreesToRadians(20.0);
     }
 }

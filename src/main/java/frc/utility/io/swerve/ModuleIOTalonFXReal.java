@@ -17,7 +17,7 @@ import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import frc.utility.PhoenixOdometryThread;
 
 import java.util.Queue;
@@ -51,7 +51,7 @@ public class ModuleIOTalonFXReal extends ModuleIOTalonFX {
                 timestampQueue.stream().mapToDouble((Double value) -> value).toArray();
         inputs.odometryDrivePositionsRad = drivePositionQueue.stream()
             .mapToDouble(rotations ->
-                Units.rotationsToRadians(rotations)
+                UnitConversions.rotationsToRadians(rotations)
                     / constants.DriveMotorGearRatio
             )
             .toArray();

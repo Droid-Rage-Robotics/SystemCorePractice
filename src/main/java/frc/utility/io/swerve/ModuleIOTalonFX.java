@@ -17,7 +17,7 @@ import com.ctre.phoenix6.signals.SensorDirectionValue;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import org.wpilib.math.filter.Debouncer;
 import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Current;
@@ -165,9 +165,9 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
         // Update drive inputs
         inputs.driveConnected = driveConnectedDebounce.calculate(driveConnected);
         inputs.drivePositionRad =
-                Units.rotationsToRadians(drivePosition.getValueAsDouble()) / constants.DriveMotorGearRatio;
+                UnitConversions.radiansToRotations(drivePosition.getValueAsDouble()) / constants.DriveMotorGearRatio;
         inputs.driveVelocityRadPerSec =
-                Units.rotationsToRadians(driveVelocity.getValueAsDouble()) / constants.DriveMotorGearRatio;
+                UnitConversions.rotationsToRadians(driveVelocity.getValueAsDouble()) / constants.DriveMotorGearRatio;
         inputs.driveAppliedVolts = driveAppliedVolts.getValueAsDouble();
         inputs.driveCurrentAmps = driveCurrent.getValueAsDouble();
 
@@ -175,7 +175,7 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
         inputs.turnConnected = turnConnectedDebounce.calculate(turnConnected);
         inputs.turnEncoderConnected = turnEncoderConnectedDebounce.calculate(encoderConnected);
         inputs.turnAbsolutePosition = Rotation2d.fromRotations(turnAbsolutePosition.getValueAsDouble());
-        inputs.turnVelocityRadPerSec = Units.rotationsToRadians(turnVelocity.getValueAsDouble());
+        inputs.turnVelocityRadPerSec = UnitConversions.rotationsToRadians(turnVelocity.getValueAsDouble());
         inputs.turnAppliedVolts = turnAppliedVolts.getValueAsDouble();
         inputs.turnCurrentAmps = turnCurrent.getValueAsDouble();
     }
@@ -200,8 +200,8 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
 
     @Override
     public void setDriveVelocity(double wheelVelocityRadPerSec) {
-        double motorVelocityRotPerSec =
-                Units.radiansToRotations(wheelVelocityRadPerSec) * constants.DriveMotorGearRatio;
+        double motorVelocityRotPerSec = UnitConversions.radiansToRotations(wheelVelocityRadPerSec)* constants.DriveMotorGearRatio;
+
         driveTalon.setControl(
                 switch (constants.DriveMotorClosedLoopOutput) {
                     case Voltage -> velocityVoltageRequest.withVelocity(motorVelocityRotPerSec);
