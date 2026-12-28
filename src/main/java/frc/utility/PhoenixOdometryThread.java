@@ -17,7 +17,6 @@ import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusSignal;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.framework.RobotBase;
-import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
 
 import frc.robot.subsystems.drive.Drive;
