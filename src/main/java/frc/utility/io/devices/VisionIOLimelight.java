@@ -13,13 +13,12 @@
 
 package frc.utility.io.devices;
 
+import org.wpilib.drivers.vision.limelight.Limelight;
+import org.wpilib.drivers.vision.limelight.PoseEstimateType;
+import org.wpilib.drivers.vision.limelight.Status;
 import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Transform3d;
-
-import com.limelightvision.Limelight;
-import com.limelightvision.PoseEstimateType;
-import com.limelightvision.Status;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -67,13 +66,12 @@ public class VisionIOLimelight implements VisionIO {
 
         // Update target observation
         inputs.latestTargetObservation = new TargetObservation(
-            Rotation2d.fromDegrees(limelight.getTXDegrees()), Rotation2d.fromDegrees(limelight.getTYDegrees()));
+            Rotation2d.fromDegrees(limelight.getLatestResults().txDegrees), Rotation2d.fromDegrees(limelight.getLatestResults().tyDegrees));
             // Rotation2d.fromDegrees(txSubscriber.get()), Rotation2d.fromDegrees(tySubscriber.get()));
 
         // Update orientation for MegaTag 2
         limelight.setRobotOrientation(
-                rotationSupplier.get().getDegrees(),
-                true);
+                rotationSupplier.get().getDegrees());
         // NetworkTableInstance.getDefault().flush(); // Increases network traffic but recommended by Limelight
 
         // Read new pose observations from NetworkTables
@@ -106,7 +104,7 @@ public class VisionIOLimelight implements VisionIO {
         // Read each newly received frame exactly once.
         for (var frame : limelight.readResultsQueue()) {
             var estimate = limelight.getPoseEstimate(
-                    frame, POSE_TYPE);
+                    POSE_TYPE, frame);
 
             if (!estimate.isValid()) {
                 continue;
