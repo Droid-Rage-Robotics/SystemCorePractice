@@ -82,6 +82,7 @@ public class Module {
         turnEncoderDisconnectedAlert.set(!inputs.turnEncoderConnected);
     }
 
+    @SuppressWarnings("WPILib.NoDiscard")
     /** Runs the module with the specified setpoint state. Mutates the state to optimize it. */
     public void runSetpoint(SwerveModuleVelocity state) {
         // Optimize velocity setpoint
