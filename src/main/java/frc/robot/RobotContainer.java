@@ -3,8 +3,8 @@ package frc.robot;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
 
-import com.pathplanner.lib.commands.PathfindingCommand;
-import com.pathplanner.lib.pathfinding.Pathfinding;
+// import com.pathplanner.lib.commands.PathfindingCommand;
+// import com.pathplanner.lib.pathfinding.Pathfinding;
 
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.DriverStation;
@@ -100,8 +100,8 @@ public class RobotContainer {
 		
 		// DriverStation.silenceJoystickConnectionWarning(true);
 
-		Pathfinding.setPathfinder(new LocalADStarAK());
-        CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());;
+		// Pathfinding.setPathfinder(new LocalADStarAK());
+        // CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());;
 
         if (RobotState.isFMSAttached()) {
             TelemetryUtils.Config.Match = MatchValue.COMPETITION;

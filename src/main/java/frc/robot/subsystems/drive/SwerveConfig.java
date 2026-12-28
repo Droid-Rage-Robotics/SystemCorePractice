@@ -20,7 +20,7 @@ import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants.*;
 import com.ctre.phoenix6.swerve.SwerveModuleConstantsFactory;
-import com.pathplanner.lib.config.PIDConstants;
+// import com.pathplanner.lib.config.PIDConstants;
 
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.units.measure.Angle;
@@ -46,9 +46,10 @@ public class SwerveConfig {
         //SUPERNURDS had STATOR at 60, no supply
     }
 
-    public static final PIDConstants TRANSLATIONAL_PID = new PIDConstants(7,0,0);
+    // public static final PIDConstants TRANSLATIONAL_PID = new PIDConstants(7,0,0);
+    // public static final
 
-    public static final PIDConstants THETA_PID = new PIDConstants(5,0,0);
+    // public static final PIDConstants THETA_PID = new PIDConstants(5,0,0);
     
     public enum Speed {
         TURBO(1, 1),

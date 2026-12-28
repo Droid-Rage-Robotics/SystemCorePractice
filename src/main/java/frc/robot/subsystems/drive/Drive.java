@@ -16,11 +16,11 @@ package frc.robot.subsystems.drive;
 import static org.wpilib.units.Units.*;
 
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.config.ModuleConfig;
-import com.pathplanner.lib.config.PIDConstants;
-import com.pathplanner.lib.config.RobotConfig;
-import com.pathplanner.lib.util.PathPlannerLogging;
+// import com.pathplanner.lib.auto.AutoBuilder;
+// import com.pathplanner.lib.config.ModuleConfig;
+// import com.pathplanner.lib.config.PIDConstants;
+// import com.pathplanner.lib.config.RobotConfig;
+// import com.pathplanner.lib.util.PathPlannerLogging;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.estimator.SwerveDrivePoseEstimator;
 import org.wpilib.math.geometry.Pose2d;
@@ -49,7 +49,7 @@ import frc.robot.RobotContainer;
 import frc.robot.subsystems.drive.SwerveConfig.Speed;
 import frc.robot.subsystems.vision.Vision;
 import frc.utility.PhoenixOdometryThread;
-import frc.utility.autos.HolonomicDriveController;
+// import frc.utility.autos.HolonomicDriveController;
 import frc.utility.io.devices.GyroIO;
 import frc.utility.io.devices.GyroIOInputsAutoLogged;
 import frc.utility.io.swerve.Module;
@@ -85,17 +85,17 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
     private static final double ROBOT_MASS_KG = 74.088;
     private static final double ROBOT_MOI = 6.883;
     private static final double WHEEL_COF = 1.2;
-    private static final RobotConfig PP_CONFIG = new RobotConfig(
-            ROBOT_MASS_KG,
-            ROBOT_MOI,
-            new ModuleConfig(
-                    RobotContainer.getSwerveConfig().getFrontLeft().WheelRadius,
-                    SwerveConfig.ATTAINABLE_MAX_SPEED.in(MetersPerSecond),
-                    WHEEL_COF,
-                    DCMotor.getKrakenX60Foc(1).withReduction(RobotContainer.getSwerveConfig().getFrontLeft().DriveMotorGearRatio),
-                    RobotContainer.getSwerveConfig().getFrontLeft().SlipCurrent,
-                    1),
-            getModuleTranslations());
+    // private static final RobotConfig PP_CONFIG = new RobotConfig(
+    //         ROBOT_MASS_KG,
+    //         ROBOT_MOI,
+    //         new ModuleConfig(
+    //                 RobotContainer.getSwerveConfig().getFrontLeft().WheelRadius,
+    //                 SwerveConfig.ATTAINABLE_MAX_SPEED.in(MetersPerSecond),
+    //                 WHEEL_COF,
+    //                 DCMotor.getKrakenX60Foc(1).withReduction(RobotContainer.getSwerveConfig().getFrontLeft().DriveMotorGearRatio),
+    //                 RobotContainer.getSwerveConfig().getFrontLeft().SlipCurrent,
+    //                 1),
+    //         getModuleTranslations());
 
     // public static final DriveTrainSimulationConfig mapleSimConfig = DriveTrainSimulationConfig.Default()
     //         .withRobotMass(Kilograms.of(ROBOT_MASS_KG))
@@ -156,24 +156,24 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
         PhoenixOdometryThread.getInstance().start();
 
         // Configure AutoBuilder for PathPlanner
-        AutoBuilder.configure(
-                this::getPose,
-                this::setPose,
-                this::getChassisVelocities,
-                this::runVelocity,
-                new HolonomicDriveController(
-                        new PIDConstants(5.0, 0.0, 0.0),
-                        new PIDConstants(5.0, 0.0, 0.0),
-                        "PathPlanner/Controller"),
-                PP_CONFIG,
-                () -> MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED,
-                this);
-        PathPlannerLogging.setLogActivePathCallback((activePath) -> {
-            Logger.recordOutput("Odometry/Trajectory", activePath.toArray(new Pose2d[activePath.size()]));
-        });
-        PathPlannerLogging.setLogTargetPoseCallback((targetPose) -> {
-            Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
-        });
+        // AutoBuilder.configure(
+        //         this::getPose,
+        //         this::setPose,
+        //         this::getChassisVelocities,
+        //         this::runVelocity,
+        //         new HolonomicDriveController(
+        //                 new PIDConstants(5.0, 0.0, 0.0),
+        //                 new PIDConstants(5.0, 0.0, 0.0),
+        //                 "PathPlanner/Controller"),
+        //         PP_CONFIG,
+        //         () -> MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED,
+        //         this);
+        // PathPlannerLogging.setLogActivePathCallback((activePath) -> {
+        //     Logger.recordOutput("Odometry/Trajectory", activePath.toArray(new Pose2d[activePath.size()]));
+        // });
+        // PathPlannerLogging.setLogTargetPoseCallback((targetPose) -> {
+        //     Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
+        // });
 
         // Configure SysId
         sysId = new SysIdRoutine(
@@ -478,9 +478,9 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
         return speed.getAngularSpeed();
     }
 
-    public RobotConfig getPathPlannerRobotConfig() {
-        return PP_CONFIG;
-    }
+    // public RobotConfig getPathPlannerRobotConfig() {
+    //     return PP_CONFIG;
+    // }
 
     /** Returns the position of each module in radians. */
     public double[] getWheelRadiusCharacterizationPositions() {
