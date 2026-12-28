@@ -25,7 +25,7 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void disabledInit() {
+    public void disabledStart() {
         robotContainer.getDrive().stopModules();
     }
     
@@ -35,7 +35,7 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         commandScheduler.cancelAll();
 
         autonomousCommand = robotContainer.getAutonomousCommand();
@@ -46,7 +46,7 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void autonomousExit(){
+    public void autonomousEnd(){
         // switch (MatchState.getGameData()) { // Set didWeWin for Lights
         //     case "R": // Red won Auto
         //         DroidRageConstants.didWeWin = DroidRageConstants.alliance == Alliance.RED;
@@ -64,7 +64,7 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         if (autonomousCommand != null) {
             autonomousCommand.cancel();
         }
@@ -75,7 +75,7 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void teleopExit(){
+    public void teleopEnd(){
         SignalLogger.stop();
     }
 }
