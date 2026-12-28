@@ -53,9 +53,9 @@ public class ArmTemplate extends SubsystemBase implements Dashboard, TelemetryUp
         this.io = io;
 
         motorDisconnectedAlert =
-            new Alert(null, name + " motor disconnected", Level.MEDIUM);
+            new Alert(name + " motor disconnected", Level.MEDIUM);
         tempAlert =
-            new Alert(null, name + " motor temperature high", Level.MEDIUM);
+            new Alert(name + " motor temperature high", Level.MEDIUM);
 
         TelemetryUtils.registerDashboard(this);
         TelemetryUtils.registerTelemetry(this);

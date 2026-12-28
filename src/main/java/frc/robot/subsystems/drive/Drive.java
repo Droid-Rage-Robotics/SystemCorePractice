@@ -118,7 +118,7 @@ public class Drive extends SubsystemBase implements Vision.VisionConsumer {
     private final Module[] modules = new Module[4]; // FL, FR, BL, BR
     private final SysIdRoutine sysId;
     private final Alert gyroDisconnectedAlert =
-            new Alert(null, "Disconnected gyro, using kinematics as fallback.", Level.HIGH);
+            new Alert("Disconnected gyro, using kinematics as fallback.", Level.HIGH);
 
     private final SwerveDriveKinematics kinematics = new SwerveDriveKinematics(getModuleTranslations());
     private Rotation2d rawGyroRotation = new Rotation2d();
